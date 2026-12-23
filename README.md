@@ -13,10 +13,4 @@ I'm Tanush. I build apps, games and things that run by themselves, mostly in Kot
 
 **[Wayfinder](https://github.com/tm-droid/Wayfinder)** is a quiet Mac browser with spaces, pinned folders and no tracking.
 
-**[ClaudeWatch](https://github.com/tm-droid/claudewatch)** lets you follow and steer Claude Code sessions from an Apple Watch.
-
-**[Pixel Tower](https://github.com/tm-droid/pixel-tower)** turns those same sessions into a pixel-art office, one floor each.
-
-**[FakeOS](https://github.com/tm-droid/fake-os)** is a small operating system that runs in a browser tab. [Try it](https://tm-droid.github.io/fake-os/).
-
 <sub>The island is redrawn every day by [island.py](island.py). Each column is one day: water means no contributions, snow means 45 or more.</sub>
