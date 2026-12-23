@@ -25,6 +25,7 @@ class IslandTest(unittest.TestCase):
         for svg in drawn.values():
             ET.fromstring(svg)
             self.assertLess(len(svg), 250_000)
+            self.assertNotIn("opacity:0", svg)  # nothing may depend on the animation to become visible
         return drawn
 
     def test_empty_year(self):

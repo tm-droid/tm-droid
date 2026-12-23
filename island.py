@@ -260,7 +260,8 @@ class Island:
             note = f"TALLEST DAY {best[0].day} {MONTHS[best[0].month - 1]} WITH {best[1]}"
             out.append(text(left, line + small * 8, note, small, pal["soft"]))
 
-        style = ("@keyframes r{from{transform:translateY(26px);opacity:0}}@keyframes c{to{transform:translateX(26px)}}"
+        # The blocks never start hidden: a browser that delays the animation must still show an island.
+        style = ("@keyframes r{from{transform:translateY(26px)}}@keyframes c{to{transform:translateX(26px)}}"
                  "@keyframes w{50%{opacity:.15}}.r{animation:r .6s cubic-bezier(.2,.8,.3,1) backwards}"
                  ".c{animation:c 24s ease-in-out infinite alternate}.d{animation-direction:alternate-reverse}"
                  ".w{animation:w 4s steps(3) infinite}@media(prefers-reduced-motion:reduce){*{animation:none!important}}")
