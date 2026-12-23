@@ -1,0 +1,35 @@
+# Redraws the island from the contribution calendar once a day. If the calendar cannot be read the run
+# fails before writing anything, so the last pictures stay up.
+name: Island
+
+on:
+  schedule:
+    - cron: "41 17 * * *" # 01:41 in Singapore, away from the busy top of the hour
+  push:
+    branches: [main]
+    paths: [island.py, test_island.py, .github/workflows/island.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: island
+
+jobs:
+  draw:
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 -m unittest -q
+      - run: python3 island.py "$GITHUB_REPOSITORY_OWNER"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Commit the pictures if they changed
+        run: |
+          git add img
+          git diff --cached --quiet && exit 0
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Redraw the island"
+          git pull -q --rebase && git push -q
